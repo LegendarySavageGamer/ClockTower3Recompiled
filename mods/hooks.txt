@@ -1,0 +1,4 @@
+# Function hooks used by mods (see docs/modding/MODDING.md).
+# Each line:  <GameFunction> <hook_name>
+# The hook is defined in a mods/*.cpp file as  CT3_HOOK(hook_name) { ... }
+# After changing this file, regenerate gen/:  python3 tools/recomp.py SLUS_206.33 gen --overrides overrides.txt

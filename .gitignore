@@ -1,0 +1,32 @@
+# Never commit game data or anything made from it
+*.iso
+*.ISO
+SLUS_*
+*.IRX
+IOPRP*.IMG
+SYSTEM.CNF
+ct3_recomp/ct3/gen/
+ct3_recomp/ct3/SLUS_206.33
+ELF/
+GHIDRA/
+CT3-Recomp/
+memcard/
+textures/
+captures/
+CSV/
+tmp/
+# the launcher artwork/music ships in releases; keep it out of the source repo if you prefer:
+# launcher/theme/*.png
+# launcher/music/*.mp3
+# builds and logs
+dist/
+**/build/
+**/build-*/
+ct3_shader_cache/
+*.log
+ct3_log.txt
+ct3_debug_console.txt
+*.exe
+*.obj
+*.pdb
+Claude outputs/

@@ -1,0 +1,178 @@
+# Functions whose recompiled body is replaced by a native C++ implementation.
+# Format: <guest symbol> [hle function name without the hle_ prefix]
+# The original body is still generated as <name>_orig for reference.
+
+# SIF / IOP
+sceSifInitRpc
+sceSifExitRpc
+sceSifInitCmd
+sceSifResetIop
+sceSifRebootIop
+sceSifSyncIop
+sceSifIsAliveIop
+sceSifLoadFileReset
+sceSifInitIopHeap
+sceSifAllocIopHeap
+sceSifFreeIopHeap
+sceSifLoadIopHeap
+sceSifLoadModule
+sceSifLoadStartModule
+sceSifSetDma
+sceSifDmaStat
+sceSifBindRpc
+sceSifCallRpc
+sceSifCheckStatRpc
+sceSifWriteBackDCache
+
+# CD-ROM
+sceCdInit
+sceCdMmode
+sceCdDiskReady
+sceCdNcmdDiskReady
+sceCdSync
+sceCdSyncS
+sceCdGetError
+sceCdBreak
+sceCdCallback
+sceCdInitEeCB
+sceCdPOffCallback
+sceCdDelayThread
+sceCdSearchFile
+sceCdLayerSearchFile
+sceCdRead
+sceCdStInit
+sceCdStStart
+sceCdStSeek
+sceCdStSeekF
+sceCdStStop
+sceCdStPause
+sceCdStResume
+sceCdStStat
+sceCdStRead
+sceCdStream
+
+# File I/O
+sceOpen
+sceClose
+sceLseek
+sceRead
+sceWrite
+sceIoctl
+sceFsInit
+sceFsReset
+sceDevctl
+sceGetstat
+
+# Pad
+scePadInit
+scePadInit2
+scePadEnd
+scePadPortOpen
+scePadPortClose
+scePadGetState
+scePadGetReqState
+scePadSetReqState
+scePadInfoMode
+scePadSetMainMode
+scePadInfoAct
+scePadInfoComb
+scePadSetActAlign
+scePadSetActDirect
+scePadInfoPressMode
+scePadEnterPressMode
+scePadExitPressMode
+scePadGetPortMax
+scePadGetSlotMax
+scePadGetFrameCount
+scePadRead
+
+# Memory card
+sceMcInit
+sceMcEnd
+sceMcGetSlotMax
+sceMcGetInfo
+sceMcSync
+sceMcOpen
+sceMcClose
+sceMcRead
+sceMcWrite
+sceMcSeek
+sceMcGetDir
+sceMcMkdir
+sceMcDelete
+sceMcFormat
+sceMcChdir
+sceMcFlush
+sceMcSetFileInfo
+sceMcUdCheckNewCard
+sceMcRename
+sceMcGetEntSpace
+sceMcUnformat
+sceMcChangeThreadPriority
+
+# Sound
+sceSdRemoteInit
+sceSdRemote
+sceSdTransToIOP
+sceSdCallBack
+sceSifRegisterRpc
+sceSifSetRpcQueue
+sceSifRpcLoop
+
+# Debug output
+scePrintf
+
+# SDK start-up code that patches the real PS2 kernel. Our HLE kernel needs none of it.
+supplement_crt0 nop_ok
+InitSystemCallTableAddress nop_ok
+InitAlarm nop_ok
+InitThread nop_ok
+InitExecPS2 nop_ok
+InitTLBFunctions nop_ok
+InitTLB nop_ok
+
+# VSync busy-waits replaced by a real wait for the next vertical blank
+VSync VSync
+VSync2 VSync
+
+# Debug console (DECI2 has no host here; tty output goes to stdout)
+sceTtyWrite
+sceTtyInit
+sceTtyRead
+sceDeci2Open nop_ok
+sceDeci2Close nop_ok
+sceDeci2ReqSend nop_ok
+sceDeci2Poll nop_ok
+sceDeci2ExRecv nop_ok
+sceDeci2ExSend nop_ok
+sceDeci2ExReqSend nop_ok
+sceDeci2ExLock nop_ok
+sceDeci2ExUnLock nop_ok
+
+# IOP memory
+sceSifAllocSysMemory
+sceSifFreeSysMemory
+sceSifQueryMaxFreeMemSize
+sceSifQueryTotalFreeMemSize
+sceSifQueryMemSize
+
+# Debug probes (call the original and record results; see runtime/probes.cpp)
+gaObjectClippingCheck probe_clipcheck
+gaWaitVSync probe_waitvsync
+FlProc probe_flproc
+
+# Deadlock guard (see runtime/probes.cpp)
+FSMltLoadEndWaitAll fsmlt_wait
+
+# Movies: picture decoding replaced by our MPEG-2 decoder (runtime/hle_mpeg.cpp)
+sceMpegCreate
+sceMpegDelete
+sceMpegAddCallback
+sceMpegReset
+sceMpegClearRefBuff
+sceMpegIsRefBuffEmpty
+sceMpegIsEnd
+sceMpegSetDecodeMode
+sceMpegGetDecodeMode
+sceMpegGetPicture
+CpGetEEIOPStatus eeiop_status      # sync the sound CPU when the game polls its status
